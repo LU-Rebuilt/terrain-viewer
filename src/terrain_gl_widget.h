@@ -10,8 +10,8 @@ namespace terrain_viewer {
 enum class ColorMode {
     HeightGradient,   // Color by Y height (blue=low, green=mid, red=high)
     ColorMap,         // Use the terrain's baked color map (RGBA)
-    SceneMap,         // Color by scene ID (official 146-color palette)
-    TextureWeights,   // Texture layer weights (RGBA → RGB)
+    SceneMap,         // Color by scene ID (146-color palette from DarkflameServer)
+    TextureWeights,   // Blend weights of the first three texture layers, as RGB
     Flat,             // Uniform grey
 };
 

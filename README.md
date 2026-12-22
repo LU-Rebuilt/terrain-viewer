@@ -14,7 +14,7 @@ terrain_viewer [file.raw]
 
 **Features:**
 - Heightmap mesh rendering with per-vertex colors
-- Multiple color modes: heightmap, texture IDs, scene colors (146-color palette from DarkflameServer)
+- Color modes: height gradient, baked color map, scene IDs (146-color palette from DarkflameServer), texture weights (the blend weights of the first three texture layers as red, green and blue), flat grey
 - Chunk grid selection with chunk detail panel
 - Flair (decoration) markers toggle
 - Per-chunk metadata display (position, heightmap range, texture count)
@@ -41,7 +41,7 @@ cmake -B build -DFETCHCONTENT_SOURCE_DIR_LU_ASSETS=/path/to/local/lu-assets \
 ## Acknowledgments
 
 Format parsers built from:
-- **[DarkflameServer](https://github.com/DarkflameServer/DarkflameServer)** — Terrain format reference (PR #1910)
+- **[DarkflameServer](https://github.com/DarkflameUniverse/DarkflameServer)** — Terrain format reference (PR #1910)
 - **[lcdr/lu_formats](https://github.com/lcdr/lu_formats)** — Kaitai Struct RAW terrain format definition
 - **Ghidra reverse engineering** of the original LEGO Universe client binary
 
