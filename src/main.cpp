@@ -1,8 +1,10 @@
 // Terrain Viewer — displays .raw terrain heightmap files with layer overlays.
 
 #include "main_window.h"
+#include "appearance.h"
 
 #include <QApplication>
+#include <QMenuBar>
 #include <QSurfaceFormat>
 
 int main(int argc, char* argv[]) {
@@ -17,7 +19,9 @@ int main(int argc, char* argv[]) {
     app.setOrganizationName("LU-Rebuilt");
     app.setApplicationName("TerrainViewer");
 
+    qt_common::applyAppearance();  // before the window is made
     terrain_viewer::MainWindow window;
+    qt_common::addAppearanceMenu(window.menuBar());
     window.show();
 
     if (argc > 1)
