@@ -6,6 +6,8 @@ Qt6/OpenGL viewer for LEGO Universe zone terrain heightmaps.
 
 Part of the [LU-Rebuilt](https://github.com/LU-Rebuilt) project.
 
+![The ground of a zone, colored by height](docs/images/terrain-viewer.png)
+
 ## Usage
 
 ```
