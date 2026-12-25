@@ -25,8 +25,16 @@ FetchContent_MakeAvailable(tool_common)
 
 add_executable(terrain_viewer
     src/main.cpp
-    src/main_window.cpp src/main_window.h
+    src/main_window.cpp src/main_window.h src/chunk_grid.h
     src/terrain_gl_widget.cpp src/terrain_gl_widget.h
 )
 target_link_libraries(terrain_viewer PRIVATE gl_viewport lu_assets qt_common)
 target_include_directories(terrain_viewer PRIVATE src)
+
+if(PROJECT_IS_TOP_LEVEL)
+    enable_testing()
+    add_executable(chunk_grid_tests tests/chunk_grid_tests.cpp)
+    target_link_libraries(chunk_grid_tests PRIVATE lu_assets)
+    target_include_directories(chunk_grid_tests PRIVATE src)
+    add_test(NAME chunk_grid_tests COMMAND chunk_grid_tests)
+endif()

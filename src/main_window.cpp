@@ -1,4 +1,5 @@
 #include "main_window.h"
+#include "chunk_grid.h"
 
 #include <QMenuBar>
 #include <QDockWidget>
@@ -191,10 +192,8 @@ void MainWindow::buildChunkGrid() {
     chunkGrid_->clear();
 
     const auto& t = glWidget_->terrain();
-    int cols = static_cast<int>(t.chunks_width);
-    int rows = static_cast<int>(t.chunks_height);
-    if (cols <= 0) cols = 1;
-    if (rows <= 0) rows = 1;
+    const ChunkGrid grid(t);
+    const int cols = grid.columns, rows = grid.rows;
 
     chunkGrid_->setColumnCount(cols);
     chunkGrid_->setRowCount(rows);
@@ -205,8 +204,7 @@ void MainWindow::buildChunkGrid() {
         chunkGrid_->setVerticalHeaderItem(r, new QTableWidgetItem(QString::number(r)));
 
     for (size_t ci = 0; ci < t.chunks.size(); ci++) {
-        int r = static_cast<int>(ci / cols);
-        int c = static_cast<int>(ci % cols);
+        const int r = grid.row(ci), c = grid.column(ci);
         if (r >= rows || c >= cols) continue;
 
         const auto& chunk = t.chunks[ci];
@@ -257,7 +255,7 @@ void MainWindow::onChunkSelected(int row, int col) {
 
     // Detail text
     QString d;
-    d += QString("Chunk %1 (grid %2,%3)\n").arg(ci).arg(col).arg(row);
+    d += QString("Chunk %1 (number %2 along X, %3 along Z)\n").arg(ci).arg(col).arg(row);
     d += QString("ID: %1\n").arg(chunk.chunk_id);
     d += QString("Size: %1 x %2\n").arg(chunk.width).arg(chunk.height);
     d += QString("Offset: (%1, %2)\n")
